@@ -1,0 +1,9 @@
+[
+  {"indicator": "203.0.113.50", "type": "ip", "reputation": "malicious", "tags": ["scanner", "botnet"], "source": "demo-feed", "last_seen": "2026-11-25"},
+  {"indicator": "203.0.113.77", "type": "ip", "reputation": "malicious", "tags": ["ssh-bruteforce"], "source": "demo-feed", "last_seen": "2026-11-24"},
+  {"indicator": "198.51.100.23", "type": "ip", "reputation": "suspicious", "tags": ["web-attacks"], "source": "demo-feed", "last_seen": "2026-11-20"},
+  {"indicator": "198.51.100.99", "type": "ip", "reputation": "malicious", "tags": ["log4shell-mass-scanning"], "source": "demo-feed", "last_seen": "2026-11-26"},
+  {"indicator": "93.184.216.34", "type": "ip", "reputation": "benign", "tags": ["antivirus-test-file-host"], "source": "demo-feed", "last_seen": "2026-11-01"},
+  {"indicator": "edge-metrics.example.com", "type": "domain", "reputation": "benign", "tags": ["cdn", "telemetry"], "source": "demo-feed", "last_seen": "2026-11-26"},
+  {"indicator": "exfil.example.net", "type": "domain", "reputation": "suspicious", "tags": ["newly-registered"], "source": "demo-feed", "last_seen": "2026-11-26"}
+]

@@ -1,0 +1,18 @@
+# netguard default rule set (Snort-compatible subset). $HOME_NET comes from --home-net.
+
+# --- Web application attacks ---
+alert tcp $EXTERNAL_NET any -> $HOME_NET [80,443,8080] (msg:"WEB SQL injection UNION SELECT"; content:"union"; nocase; content:"select"; nocase; classtype:web-application-attack; priority:1; sid:1000001; rev:2;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET [80,8080] (msg:"WEB path traversal to /etc/passwd"; content:"../"; content:"etc/passwd"; classtype:web-application-attack; priority:1; sid:1000002; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"WEB Log4Shell JNDI lookup (CVE-2021-44228)"; content:"${jndi:"; nocase; classtype:attempted-admin; priority:1; sid:1000003; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET [80,8080] (msg:"WEB XSS script tag in request"; content:"<script"; nocase; classtype:web-application-attack; priority:2; sid:1000004; rev:1;)
+
+# --- Brute force / recon ---
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 20 connection attempts in 60s"; flags:S; threshold:type both, track by_src, count 20, seconds 60; classtype:attempted-admin; priority:2; sid:1000010; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 3389 (msg:"RDP connection attempts from outside"; flags:S; threshold:type limit, track by_src, count 1, seconds 300; classtype:attempted-recon; sid:1000011; rev:1;)
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"ICMP ping from external network"; threshold:type limit, track by_src, count 1, seconds 60; classtype:attempted-recon; priority:3; sid:1000012; rev:1;)
+
+# --- Malware / policy ---
+alert tcp any any -> $HOME_NET any (msg:"MALWARE EICAR test file in transit"; content:"EICAR-STANDARD-ANTIVIRUS-TEST-FILE"; classtype:trojan-activity; priority:1; sid:1000020; rev:1;)
+alert tcp $HOME_NET any -> $EXTERNAL_NET 4444 (msg:"POLICY outbound to Metasploit default port 4444"; flags:S; classtype:trojan-activity; priority:1; sid:1000021; rev:1;)
+alert tcp $HOME_NET any -> $EXTERNAL_NET [80,8080] (msg:"POLICY cleartext HTTP Basic credentials"; content:"Authorization: Basic "; nocase; classtype:policy-violation; priority:2; sid:1000022; rev:1;)
+alert udp any any -> any 53 (msg:"DNS query for .onion domain"; content:"|05|onion|00|"; nocase; classtype:policy-violation; sid:1000023; rev:1;)

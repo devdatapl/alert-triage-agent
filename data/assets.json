@@ -1,0 +1,11 @@
+[
+  {"ip": "10.0.0.2", "hostname": "dns-01", "role": "internal DNS resolver", "owner": "it-operations", "criticality": "high", "internet_exposed": false, "services": ["dns"]},
+  {"ip": "10.0.0.5", "hostname": "shop-web-01", "role": "online shop frontend", "owner": "e-commerce", "criticality": "critical", "internet_exposed": true, "services": ["http", "https", "nginx", "java", "spring-boot", "log4j2"], "notes": "Customer-facing; stores order data."},
+  {"ip": "10.0.0.10", "hostname": "bastion-01", "role": "SSH bastion host", "owner": "platform", "criticality": "high", "internet_exposed": true, "services": ["ssh"], "notes": "Password authentication is disabled; keys only."},
+  {"ip": "10.0.0.30", "hostname": "www-static-01", "role": "marketing website (static files)", "owner": "marketing", "criticality": "low", "internet_exposed": true, "services": ["https", "nginx"], "notes": "Serves static HTML only; no Java, no server-side code."},
+  {"ip": "10.0.0.42", "hostname": "ws-fin-07", "role": "finance workstation", "owner": "finance", "criticality": "medium", "internet_exposed": false, "services": ["windows"]},
+  {"ip": "10.0.0.55", "hostname": "ws-dev-03", "role": "developer workstation", "owner": "engineering", "criticality": "low", "internet_exposed": false, "services": ["linux"]},
+  {"ip": "10.0.0.60", "hostname": "hr-legacy-01", "role": "legacy HR application", "owner": "hr", "criticality": "high", "internet_exposed": false, "services": ["http"], "notes": "Only reachable over plain HTTP; migration planned."},
+  {"ip": "10.0.0.61", "hostname": "ws-hr-02", "role": "HR workstation", "owner": "hr", "criticality": "medium", "internet_exposed": false, "services": ["windows"]},
+  {"ip": "10.0.0.250", "hostname": "vulnscan-01", "role": "authorised vulnerability scanner", "owner": "security", "criticality": "medium", "internet_exposed": false, "services": ["scanner"], "notes": "Weekly authenticated network scan, Mondays 09:00-11:00 UTC."}
+]
