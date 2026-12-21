@@ -35,6 +35,10 @@ report written to reports/demo.md
 
 Example output: [`docs/example-report-baseline.md`](docs/example-report-baseline.md).
 
+![Demo run and 13-case evaluation](docs/images/demo.png)
+
+*Offline baseline run: 13 evaluation cases, no dangerous misses. No API key needed.*
+
 ## Architecture
 
 ```mermaid
